@@ -1,0 +1,24 @@
+S S DIAGNOSTIC CENTRE - BUILD THE WINDOWS SETUP EXE
+
+IMPORTANT: The ZIP contains the application project and build script. It is NOT itself a compiled Windows EXE.
+
+BUILD ON YOUR WINDOWS COMPUTER
+1. Install Node.js LTS from https://nodejs.org.
+2. Extract this ZIP into a normal folder (do not run it from inside the ZIP preview).
+3. Double-click BUILD_WINDOWS_INSTALLER.bat.
+4. Keep the computer connected to the internet for the first build.
+5. When the build completes, the dist folder opens automatically.
+6. Run the setup EXE inside dist.
+7. Complete installation. Keep the option to create a desktop shortcut selected.
+8. A desktop icon named "S S Diagnostic Centre" will be created. Double-click that icon to open the actual software every day.
+
+FOR YOUR CUSTOMER
+After you build the setup EXE once, send only the setup EXE in the dist folder to your customer. They do not need Node.js. They run the setup EXE once, install the program, then open the desktop shortcut each time.
+
+NOTES
+- This creates an installed Windows desktop app with a dedicated window and custom icon; it does not make a folder that should be opened each day.
+- The app currently stores records locally on each computer. It does not sync multiple computers or staff accounts.
+- The first launch asks the customer to create an administrator password. Keep it safe; no in-app password reset is included yet.
+- Export backups regularly from Settings & Backup.
+- Starter test prices must be checked and edited to match the lab before real billing.
+- This is a starter billing tool, not a certified laboratory information system.

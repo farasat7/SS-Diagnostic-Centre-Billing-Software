@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S S Diagnostic Centre - Sign in</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#102f46,#087e8b);font:15px Arial;color:#203040}
+.card{background:#fff;width:min(420px,92vw);padding:34px;border-radius:18px;box-shadow:0 20px 60px #001a2a55;text-align:center}
+.logo{width:72px;height:72px;margin:0 auto 16px;border-radius:20px;background:#087e8b;color:white;display:grid;place-items:center;font-size:28px;font-weight:bold;border:3px solid #bde8e8}
+h1{font-size:22px;color:#17324d;margin:0}.sub{color:#718091;font-size:12px;letter-spacing:1.4px;margin:6px 0 28px}
+label{display:block;text-align:left;font-weight:bold;font-size:12px;color:#526477;margin:13px 0 6px}
+input{width:100%;padding:13px;border:1px solid #ccd8e0;border-radius:8px;font-size:15px}
+button{width:100%;padding:13px;border:0;border-radius:8px;background:#087e8b;color:#fff;font-weight:bold;font-size:15px;margin-top:18px;cursor:pointer}
+#msg{min-height:20px;color:#b42318;font-size:12px;margin-top:12px}.hint{font-size:11px;color:#8794a0;margin-top:18px;line-height:1.5}
+</style></head><body><div class="card">
+<div class="logo">SS</div><h1>S S DIAGNOSTIC CENTRE</h1><div class="sub">PATHOLOGY &amp; DIAGNOSTIC LABORATORY</div>
+<div id="heading" style="font-weight:bold;color:#17324d">Administrator sign in</div>
+<div id="intro" style="font-size:13px;color:#718091;margin-top:7px">Enter your password to open the billing system.</div>
+<label for="password" id="label">Administrator password</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="Enter password">
+<div id="confirmWrap" style="display:none"><label for="confirm">Confirm password</label><input id="confirm" type="password" autocomplete="new-password" placeholder="Re-enter password"></div>
+<button id="go">Sign in</button><div id="msg"></div>
+<div class="hint">First launch: create an administrator password of at least 8 characters. Keep it private. This password protects access on this Windows user account.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);let firstRun=false;
+(async()=>{const s=await window.ssdc.accountStatus();firstRun=!s.exists;if(firstRun){$('heading').textContent='Create administrator password';$('intro').textContent='Set a password to protect access to this computer’s billing records.';$('label').textContent='Create password';$('password').placeholder='At least 8 characters';$('confirmWrap').style.display='block';$('go').textContent='Create password';$('password').autocomplete='new-password';}})();
+$('go').addEventListener('click',async()=>{const p=$('password').value;$('msg').textContent='';if(firstRun){if(p!==$('confirm').value){$('msg').textContent='Passwords do not match.';return}const r=await window.ssdc.createAccount(p);if(!r.ok){$('msg').textContent=r.message;return}const login=await window.ssdc.login(p);if(!login.ok)$('msg').textContent=login.message;}else{const r=await window.ssdc.login(p);if(!r.ok)$('msg').textContent=r.message;}});
+$('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
+</script></body></html>

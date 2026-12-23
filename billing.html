@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S S Diagnostic Centre | Billing</title>
+<style>
+:root{--navy:#17324d;--teal:#087e8b;--pale:#eef6f7;--ink:#203040;--muted:#667789;--line:#dbe4ea;--white:#fff;--green:#16845b;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:var(--ink);font:14px/1.45 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(115deg,#17324d,#087e8b);color:white;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:14px}.logo{width:48px;height:48px;border:2px solid #bde8e8;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:bold}.brand h1{font-size:22px;margin:0;letter-spacing:.5px}.brand p{margin:3px 0 0;color:#d7eeee;font-size:12px;letter-spacing:1.4px}
+.header-note{text-align:right;color:#e5f4f4;font-size:12px}
+nav{display:flex;gap:8px;padding:12px 24px;background:white;border-bottom:1px solid var(--line);overflow:auto}
+nav button{border:0;background:transparent;padding:10px 14px;border-radius:8px;color:#526477;font-weight:700;cursor:pointer;white-space:nowrap}
+nav button.active,nav button:hover{background:var(--pale);color:var(--teal)}
+main{max-width:1250px;margin:24px auto;padding:0 20px}.page{display:none}.page.active{display:block}
+h2{font-size:21px;margin:0 0 5px;color:var(--navy)}.sub{color:var(--muted);margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.card,.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:0 2px 7px #17324d08}
+.metric-label{font-size:12px;color:var(--muted)}.metric{font-size:25px;font-weight:700;color:var(--navy);margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel h3{margin:0 0 14px;color:var(--navy);font-size:16px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:700;color:#526477}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #cbd7e0;border-radius:7px;background:white;color:var(--ink);font:inherit;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid #b8e2e5;border-color:var(--teal)}
+button{font:inherit}.btn{border:0;border-radius:7px;padding:10px 14px;background:var(--teal);color:white;font-weight:700;cursor:pointer}.btn:hover{filter:brightness(.94)}.btn.secondary{background:#eaf1f5;color:var(--navy)}.btn.danger{background:#fff0ef;color:var(--red)}.btn.small{padding:6px 9px;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#657789;background:#f8fafb}td{font-size:13px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:9px}
+.right{text-align:right}.muted{color:var(--muted)}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#e8f6ef;color:var(--green);font-size:11px;font-weight:700}.pill.due{background:#fff2e5;color:#a65b00}
+.bill-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:16px;align-items:start}
+.test-add{display:grid;grid-template-columns:1fr 100px auto;gap:8px;align-items:end;margin:12px 0}
+.totalbox{margin-left:auto;max-width:330px;padding-top:12px}.totalrow{display:flex;justify-content:space-between;padding:5px 0}.grand{font-size:19px;font-weight:700;color:var(--navy);border-top:1px solid var(--line);margin-top:7px;padding-top:10px}
+.search{max-width:320px;margin-bottom:12px}.empty{text-align:center;color:var(--muted);padding:25px}
+footer{text-align:center;color:#82909c;padding:20px;font-size:11px}
+#toast{position:fixed;bottom:20px;right:20px;background:#17324d;color:white;padding:12px 16px;border-radius:8px;display:none;box-shadow:0 4px 18px #0002;z-index:20}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.grid2,.bill-layout{grid-template-columns:1fr}.header-note{display:none}}
+@media(max-width:520px){header{padding:16px}.brand h1{font-size:18px}main{padding:0 12px}.cards{gap:8px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.test-add{grid-template-columns:1fr 90px}.test-add button{grid-column:1/-1}}
+@media print{
+ body{background:white}.no-print,header,nav,footer,#toast{display:none!important}main{margin:0;padding:0;max-width:none}.page{display:none!important}#invoicePrint{display:block!important}
+ #invoicePrint .panel{border:0;box-shadow:none;padding:0}#invoicePrint table{margin-top:18px}#invoicePrint th{background:#eef3f6!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">SS</div><div><h1>S S DIAGNOSTIC CENTRE</h1><p>PATHOLOGY &amp; DIAGNOSTIC LABORATORY</p></div></div>
+ <div class="header-note">PATIENT BILLING &amp; TEST MANAGEMENT<br><span id="todayText"></span></div>
+</header>
+<nav class="no-print">
+ <button class="active" data-page="dashboard">Dashboard</button><button data-page="newbill">New Bill</button><button data-page="patients">Patients</button><button data-page="tests">Test Catalogue</button><button data-page="records">Bill Records</button><button data-page="settings">Settings &amp; Backup</button>
+</nav>
+<main>
+<section id="dashboard" class="page active">
+ <h2>Dashboard</h2><p class="sub">Overview of your diagnostic centre's billing activity.</p>
+ <div class="cards">
+  <div class="card"><div class="metric-label">Total Bills</div><div class="metric" id="mBills">0</div></div>
+  <div class="card"><div class="metric-label">Today's Collection</div><div class="metric" id="mCollection">₹0.00</div></div>
+  <div class="card"><div class="metric-label">Total Patients</div><div class="metric" id="mPatients">0</div></div>
+  <div class="card"><div class="metric-label">Outstanding Due</div><div class="metric" id="mDue">₹0.00</div></div>
+ </div>
+ <div class="grid2">
+  <div class="panel"><h3>Recent Bills</h3><div id="recentBills"></div></div>
+  <div class="panel"><h3>Quick Actions</h3><p class="muted">Create a patient invoice or update your test price list.</p><div class="actions"><button class="btn" onclick="showPage('newbill')">＋ Create New Bill</button><button class="btn secondary" onclick="showPage('tests')">Manage Tests</button></div></div>
+ </div>
+</section>
+<section id="newbill" class="page">
+ <h2>Create Patient Bill</h2><p class="sub">Enter patient details, select tests and record payment.</p>
+ <div class="bill-layout">
+  <div class="panel">
+   <h3>Patient Information</h3>
+   <div class="formgrid">
+    <div class="field"><label>Patient Name *</label><input id="pName" placeholder="Full name"></div>
+    <div class="field"><label>Mobile Number</label><input id="pMobile" inputmode="numeric" placeholder="10-digit mobile number"></div>
+    <div class="field"><label>Age</label><input id="pAge" placeholder="e.g. 32"></div>
+    <div class="field"><label>Gender</label><select id="pGender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+    <div class="field"><label>Referring Doctor</label><input id="pDoctor" placeholder="Doctor name (optional)"></div>
+    <div class="field"><label>Bill Date</label><input id="billDate" type="date"></div>
+   </div>
+   <h3 style="margin-top:22px">Add Tests</h3>
+   <div class="test-add">
+    <div class="field"><label>Select Test</label><select id="testSelect"></select></div>
+    <div class="field"><label>Price (₹)</label><input id="testPrice" type="number" min="0" step=".01"></div>
+    <button class="btn" onclick="addTest()">Add Test</button>
+   </div>
+   <div class="table-wrap"><table><thead><tr><th>Test Name</th><th class="right">Amount</th><th class="no-print"></th></tr></thead><tbody id="billItems"><tr><td colspan="3" class="empty">No tests added yet.</td></tr></tbody></table></div>
+   <div class="formgrid" style="margin-top:14px">
+    <div class="field"><label>Discount (₹)</label><input id="discount" type="number" min="0" value="0" step=".01" oninput="updateTotals()"></div>
+    <div class="field"><label>Payment Method</label><select id="payMethod"><option>Cash</option><option>UPI</option><option>Card</option><option>Bank Transfer</option><option>Other</option></select></div>
+    <div class="field"><label>Amount Paid (₹)</label><input id="paid" type="number" min="0" value="0" step=".01" oninput="updateTotals()"></div>
+    <div class="field"><label>Notes</label><input id="billNotes" placeholder="Optional note"></div>
+   </div>
+   <div class="actions"><button class="btn" onclick="saveBill()">Save Bill</button><button class="btn secondary" onclick="clearBill()">Clear Form</button></div>
+  </div>
+  <div class="panel">
+   <h3>Bill Summary</h3><div class="totalrow"><span>Subtotal</span><strong id="subtotal">₹0.00</strong></div><div class="totalrow"><span>Discount</span><strong id="discountView">₹0.00</strong></div><div class="totalrow grand"><span>Net Amount</span><strong id="netTotal">₹0.00</strong></div><div class="totalrow"><span>Paid</span><strong id="paidView">₹0.00</strong></div><div class="totalrow"><span>Balance Due</span><strong id="dueView">₹0.00</strong></div>
+   <p class="muted" style="font-size:12px;margin-top:22px">The invoice number is generated automatically when you save the bill. You can print the receipt after saving.</p>
+  </div>
+ </div>
+</section>
+<section id="patients" class="page">
+ <h2>Patients</h2><p class="sub">Patient directory created from saved bills.</p><input class="search" id="patientSearch" placeholder="Search patient name or mobile..." oninput="renderPatients()"><div class="panel"><div id="patientTable"></div></div>
+</section>
+<section id="tests" class="page">
+ <h2>Test Catalogue</h2><p class="sub">Add and maintain the laboratory tests and their standard prices.</p>
+ <div class="grid2">
+  <div class="panel"><h3>Add / Update Test</h3><div class="field"><label>Test Name *</label><input id="newTestName" placeholder="e.g. CBC"></div><div class="field" style="margin-top:10px"><label>Price (₹) *</label><input id="newTestPrice" type="number" min="0" step=".01" placeholder="e.g. 450"></div><div class="actions"><button class="btn" onclick="saveTest()">Save Test</button><button class="btn secondary" onclick="resetTestForm()">Clear</button></div><input type="hidden" id="editTestId"></div>
+  <div class="panel"><h3>Important</h3><p class="muted">The sample test list is only a starting point. Confirm every test name and price with your laboratory before issuing bills. Prices can be edited or deleted at any time.</p></div>
+ </div>
+ <div class="panel" style="margin-top:16px"><div id="testTable"></div></div>
+</section>
+<section id="records" class="page">
+ <h2>Bill Records</h2><p class="sub">Search saved invoices, review balances and print receipts.</p>
+ <input class="search" id="billSearch" placeholder="Search invoice, patient or mobile..." oninput="renderRecords()"><div class="panel"><div id="recordsTable"></div></div>
+</section>
+<section id="settings" class="page">
+ <h2>Settings &amp; Backup</h2><p class="sub">Add your centre's contact details and keep a backup of your records.</p>
+ <div class="grid2">
+  <div class="panel"><h3>Centre Details</h3>
+   <div class="field"><label>Centre Address</label><textarea id="sAddress" rows="2" placeholder="Enter complete address"></textarea></div>
+   <div class="field" style="margin-top:10px"><label>Phone Number</label><input id="sPhone" placeholder="Contact number"></div>
+   <div class="field" style="margin-top:10px"><label>Additional Line (optional)</label><input id="sTagline" placeholder="e.g. Accurate Reports, Caring Service"></div>
+   <div class="actions"><button class="btn" onclick="saveSettings()">Save Details</button></div>
+  </div>
+  <div class="panel"><h3>Data Backup</h3><p class="muted">Your records are stored in this browser on this computer. Export a backup regularly, and keep it somewhere safe.</p><div class="actions"><button class="btn" onclick="exportData()">Export Backup</button><label class="btn secondary" style="cursor:pointer">Import Backup<input type="file" accept="application/json" id="importFile" style="display:none" onchange="importData(event)"></label></div><p class="muted" style="font-size:12px;margin-top:16px">For privacy, use a password-protected Windows account. Do not clear browser data unless you have a backup.</p></div>
+ </div>
+</section>
+<section id="invoicePrint" class="page">
+ <div class="panel" id="invoiceContent"></div>
+</section>
+</main>
+<footer>S S Diagnostic Centre Billing Software · Local computer edition</footer>
+<div id="toast"></div>
+<script>
+const KEY='ssdc_billing_v1';
+const starterTests=[
+ ['Complete Blood Count (CBC)',450],['ESR',150],['Blood Sugar (Fasting)',100],['Blood Sugar (PP)',100],['HbA1c',450],['Liver Function Test (LFT)',700],['Kidney Function Test (KFT)',700],['Lipid Profile',600],['Thyroid Profile (T3, T4, TSH)',500],['Urine Routine',150],['Vitamin D',1200],['Vitamin B12',800]
+];
+let db=loadDB(), cart=[];
+function loadDB(){try{return JSON.parse(localStorage.getItem(KEY))||{bills:[],tests:[],settings:{}}}catch(e){return {bills:[],tests:[],settings:{}}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db))}
+if(!db.tests.length){db.tests=starterTests.map((x,i)=>({id:'T'+(i+1),name:x[0],price:x[1]}));persist()}
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function dateISO(){let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+document.getElementById('todayText').textContent=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+document.getElementById('billDate').value=dateISO();
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='dashboard')renderDashboard();if(id==='patients')renderPatients();if(id==='tests')renderTests();if(id==='records')renderRecords();if(id==='newbill')refreshTestSelect()}
+function renderDashboard(){let today=dateISO(),todayBills=db.bills.filter(b=>b.date===today);document.getElementById('mBills').textContent=db.bills.length;document.getElementById('mCollection').textContent=money(todayBills.reduce((s,b)=>s+b.paid,0));document.getElementById('mPatients').textContent=new Set(db.bills.map(b=>b.mobile||b.patient.toLowerCase())).size;document.getElementById('mDue').textContent=money(db.bills.reduce((s,b)=>s+b.due,0));let recent=[...db.bills].reverse().slice(0,5);document.getElementById('recentBills').innerHTML=recent.length?`<div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Patient</th><th class="right">Amount</th></tr></thead><tbody>${recent.map(b=>`<tr><td>${esc(b.id)}</td><td>${esc(b.patient)}</td><td class="right">${money(b.total)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No bills created yet.</div>'}
+function refreshTestSelect(){let s=document.getElementById('testSelect');s.innerHTML=db.tests.map(t=>`<option value="${esc(t.id)}">${esc(t.name)} — ${money(t.price)}</option>`).join('');syncPrice()}
+document.getElementById('testSelect').addEventListener('change',syncPrice);
+function syncPrice(){let t=db.tests.find(t=>t.id===document.getElementById('testSelect').value);document.getElementById('testPrice').value=t?t.price:''}
+function addTest(){let t=db.tests.find(t=>t.id===document.getElementById('testSelect').value),price=Number(document.getElementById('testPrice').value);if(!t||!Number.isFinite(price)||price<0)return toast('Select a test and enter a valid price.');cart.push({name:t.name,price});renderCart()}
+function removeCart(i){cart.splice(i,1);renderCart()}
+function renderCart(){document.getElementById('billItems').innerHTML=cart.length?cart.map((x,i)=>`<tr><td>${esc(x.name)}</td><td class="right">${money(x.price)}</td><td class="right no-print"><button class="btn danger small" onclick="removeCart(${i})">Remove</button></td></tr>`).join(''):'<tr><td colspan="3" class="empty">No tests added yet.</td></tr>';updateTotals()}
+function updateTotals(){let sub=cart.reduce((s,x)=>s+x.price,0),disc=Math.max(0,Number(document.getElementById('discount').value)||0),net=Math.max(0,sub-disc),paid=Math.max(0,Number(document.getElementById('paid').value)||0);paid=Math.min(paid,net);document.getElementById('subtotal').textContent=money(sub);document.getElementById('discountView').textContent=money(disc);document.getElementById('netTotal').textContent=money(net);document.getElementById('paidView').textContent=money(paid);document.getElementById('dueView').textContent=money(net-paid)}
+function clearBill(){['pName','pMobile','pAge','pDoctor','billNotes'].forEach(id=>document.getElementById(id).value='');document.getElementById('pGender').value='';document.getElementById('discount').value=0;document.getElementById('paid').value=0;document.getElementById('billDate').value=dateISO();cart=[];renderCart()}
+function saveBill(){let patient=document.getElementById('pName').value.trim();if(!patient)return toast('Please enter the patient name.');if(!cart.length)return toast('Please add at least one test.');let subtotal=cart.reduce((s,x)=>s+x.price,0),discount=Math.max(0,Number(document.getElementById('discount').value)||0);if(discount>subtotal)return toast('Discount cannot exceed subtotal.');let total=subtotal-discount,paid=Math.max(0,Number(document.getElementById('paid').value)||0);if(paid>total)return toast('Paid amount cannot exceed net amount.');let serial=String(db.bills.length+1).padStart(4,'0'),id='SSDC-'+dateISO().replaceAll('-','')+'-'+serial;let b={id,patient,mobile:document.getElementById('pMobile').value.trim(),age:document.getElementById('pAge').value.trim(),gender:document.getElementById('pGender').value,doctor:document.getElementById('pDoctor').value.trim(),date:document.getElementById('billDate').value||dateISO(),tests:cart.map(x=>({...x})),subtotal,discount,total,paid,due:total-paid,method:document.getElementById('payMethod').value,notes:document.getElementById('billNotes').value.trim(),created:new Date().toISOString()};db.bills.push(b);persist();cart=[];renderCart();clearBill();toast('Bill saved successfully.');renderDashboard();showInvoice(b.id)}
+function showInvoice(id){let b=db.bills.find(x=>x.id===id);if(!b)return;let s=db.settings||{};document.getElementById('invoiceContent').innerHTML=`<div style="text-align:center;border-bottom:2px solid #17324d;padding-bottom:14px"><div style="font-size:25px;font-weight:800;color:#17324d">S S DIAGNOSTIC CENTRE</div><div style="font-size:11px;letter-spacing:1.5px;color:#087e8b">PATHOLOGY &amp; DIAGNOSTIC LABORATORY</div>${s.tagline?`<div style="margin-top:5px">${esc(s.tagline)}</div>`:''}${s.address?`<div style="margin-top:5px">${esc(s.address)}</div>`:''}${s.phone?`<div>Phone: ${esc(s.phone)}</div>`:''}</div><div style="display:flex;justify-content:space-between;gap:12px;margin:18px 0"><div><b>Patient:</b> ${esc(b.patient)}<br><b>Mobile:</b> ${esc(b.mobile||'—')}<br><b>Age / Gender:</b> ${esc(b.age||'—')} / ${esc(b.gender||'—')}<br><b>Referred by:</b> ${esc(b.doctor||'—')}</div><div style="text-align:right"><b>INVOICE</b><br><b>No:</b> ${esc(b.id)}<br><b>Date:</b> ${esc(b.date)}</div></div><table><thead><tr><th>#</th><th>Test Description</th><th class="right">Amount</th></tr></thead><tbody>${b.tests.map((t,i)=>`<tr><td>${i+1}</td><td>${esc(t.name)}</td><td class="right">${money(t.price)}</td></tr>`).join('')}</tbody></table><div class="totalbox"><div class="totalrow"><span>Subtotal</span><b>${money(b.subtotal)}</b></div><div class="totalrow"><span>Discount</span><b>${money(b.discount)}</b></div><div class="totalrow grand"><span>Net Amount</span><b>${money(b.total)}</b></div><div class="totalrow"><span>Paid (${esc(b.method)})</span><b>${money(b.paid)}</b></div><div class="totalrow"><span>Balance Due</span><b>${money(b.due)}</b></div></div>${b.notes?`<p><b>Notes:</b> ${esc(b.notes)}</p>`:''}<div style="display:flex;justify-content:space-between;margin-top:55px"><span>Patient Signature</span><span>Authorised Signature</span></div><p style="text-align:center;margin-top:28px;color:#667789;font-size:12px">Thank you. Please retain this receipt for your records.</p><div class="actions no-print"><button class="btn" onclick="window.print()">Print / Save as PDF</button><button class="btn secondary" onclick="showPage('records')">Back to Records</button></div>`;showPage('invoicePrint');window.scrollTo(0,0)}
+function renderPatients(){let q=(document.getElementById('patientSearch').value||'').toLowerCase(),map=new Map();db.bills.forEach(b=>{let k=b.mobile||b.patient.toLowerCase();if(!map.has(k))map.set(k,b)});let rows=[...map.values()].filter(b=>(b.patient+' '+b.mobile).toLowerCase().includes(q));document.getElementById('patientTable').innerHTML=rows.length?`<div class="table-wrap"><table><thead><tr><th>Patient</th><th>Mobile</th><th>Age / Gender</th><th>Last Visit</th><th>Bills</th></tr></thead><tbody>${rows.map(b=>{let count=db.bills.filter(x=>(x.mobile||x.patient.toLowerCase())===(b.mobile||b.patient.toLowerCase())).length;return `<tr><td>${esc(b.patient)}</td><td>${esc(b.mobile||'—')}</td><td>${esc(b.age||'—')} / ${esc(b.gender||'—')}</td><td>${esc(b.date)}</td><td>${count}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">No patients found.</div>'}
+function renderTests(){document.getElementById('testTable').innerHTML=db.tests.length?`<div class="table-wrap"><table><thead><tr><th>Test Name</th><th class="right">Price</th><th class="right">Actions</th></tr></thead><tbody>${db.tests.map(t=>`<tr><td>${esc(t.name)}</td><td class="right">${money(t.price)}</td><td class="right"><button class="btn secondary small" onclick="editTest('${t.id}')">Edit</button> <button class="btn danger small" onclick="deleteTest('${t.id}')">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No tests configured.</div>'}
+function saveTest(){let name=document.getElementById('newTestName').value.trim(),price=Number(document.getElementById('newTestPrice').value),id=document.getElementById('editTestId').value;if(!name||document.getElementById('newTestPrice').value===''||!Number.isFinite(price)||price<0)return toast('Enter a test name and valid price.');if(id){let t=db.tests.find(x=>x.id===id);if(t){t.name=name;t.price=price}}else db.tests.push({id:'T'+Date.now(),name,price});persist();resetTestForm();renderTests();refreshTestSelect();toast('Test catalogue updated.')}
+function editTest(id){let t=db.tests.find(x=>x.id===id);if(!t)return;document.getElementById('newTestName').value=t.name;document.getElementById('newTestPrice').value=t.price;document.getElementById('editTestId').value=id;window.scrollTo(0,0)}
+function deleteTest(id){if(!confirm('Delete this test from the catalogue? Existing bills will not change.'))return;db.tests=db.tests.filter(x=>x.id!==id);persist();renderTests();refreshTestSelect()}
+function resetTestForm(){['newTestName','newTestPrice','editTestId'].forEach(x=>document.getElementById(x).value='')}
+function renderRecords(){let q=(document.getElementById('billSearch').value||'').toLowerCase(),rows=[...db.bills].reverse().filter(b=>(b.id+' '+b.patient+' '+b.mobile).toLowerCase().includes(q));document.getElementById('recordsTable').innerHTML=rows.length?`<div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Date</th><th>Patient</th><th class="right">Net</th><th class="right">Paid</th><th class="right">Due</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows.map(b=>`<tr><td>${esc(b.id)}</td><td>${esc(b.date)}</td><td>${esc(b.patient)}<br><span class="muted">${esc(b.mobile)}</span></td><td class="right">${money(b.total)}</td><td class="right">${money(b.paid)}</td><td class="right">${money(b.due)}</td><td><span class="pill ${b.due?'due':''}">${b.due?'Due':'Paid'}</span></td><td><button class="btn small" onclick="showInvoice('${b.id}')">View / Print</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No matching bills found.</div>'}
+function saveSettings(){db.settings={address:document.getElementById('sAddress').value.trim(),phone:document.getElementById('sPhone').value.trim(),tagline:document.getElementById('sTagline').value.trim()};persist();toast('Centre details saved.')}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='SS_Diagnostic_Centre_Backup_'+dateISO()+'.json';a.click();URL.revokeObjectURL(url);toast('Backup exported.')}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.bills)||!Array.isArray(d.tests))throw Error();if(!confirm('Importing will replace the current data in this browser. Continue?'))return;db={bills:d.bills,tests:d.tests,settings:d.settings||{}};persist();initSettings();renderDashboard();toast('Backup imported.')}catch(err){toast('Invalid backup file.')}e.target.value=''};r.readAsText(f)}
+function initSettings(){let s=db.settings||{};document.getElementById('sAddress').value=s.address||'';document.getElementById('sPhone').value=s.phone||'';document.getElementById('sTagline').value=s.tagline||''}
+initSettings();refreshTestSelect();renderCart();renderDashboard();
+</script>
+</body>
+</html>

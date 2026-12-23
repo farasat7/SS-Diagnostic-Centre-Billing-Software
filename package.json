@@ -1,0 +1,49 @@
+{
+  "name": "ss-diagnostic-centre",
+  "version": "1.0.0",
+  "description": "S S Diagnostic Centre billing and patient management",
+  "main": "main.js",
+  "author": "S S Diagnostic Centre",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "in.ssdiagnosticcentre.billing",
+    "productName": "S S Diagnostic Centre",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "login.html",
+      "billing.html",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "SS_Diagnostic_Centre.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "S S Diagnostic Centre",
+      "runAfterFinish": true
+    }
+  }
+}
